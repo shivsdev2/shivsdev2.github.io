@@ -1156,6 +1156,27 @@ document.addEventListener('click', e => {
         closeMenu();
     }
 });
+
+// Background music
+
+const bgm = new Audio('In%20Limbo%20%5BQ29iibXXiOs%5D.mp3');
+bgm.loop = true;
+bgm.volume = 0.4;
+
+function startBgm() {
+    const p = bgm.play();
+    if (p) p.catch(() => {});
+}
+
+startBgm();
+
+// Browsers block sound before the first user action.
+// Try again on the first click, key press or touch.
+['click', 'keydown', 'touchstart'].forEach(evt => {
+    document.addEventListener(evt, () => {
+        if (bgm.paused) startBgm();
+    }, { capture: true });
+});
 </script>
 
 </body>
