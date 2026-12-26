@@ -684,12 +684,24 @@ hr {
 
         <p>Notes, tutorials and things I've learned.</p>
 
+        <p><a href="/blog/">[ OPEN HUGO BLOG ↗ ]</a></p>
+
         <div class="project">
             <h3>📄 switching-from-wpa-supplicant-to-iwd.md</h3>
 
             <p>How I Switched from wpa_supplicant to iwd</p>
 
-            <a href="#" onclick="openWindow('blog-post'); return false;">
+            <a href="/blog/posts/how-i-switched-from-wpa-supplicant-to-iwd/">
+                [ OPEN FILE ↗ ]
+            </a>
+        </div>
+
+        <div class="project">
+            <h3>📄 tuta-bridge-for-git-send-email.md</h3>
+
+            <p>Configure git send-email with Tuta Bridge</p>
+
+            <a href="/blog/posts/tuta-bridge-for-git-send-email/">
                 [ OPEN FILE ↗ ]
             </a>
         </div>
@@ -1011,9 +1023,6 @@ hr {
     <button class="task" id="task-blog"
         onclick="openWindow('blog')">blog</button>
 
-    <button class="task" id="task-blog-post"
-        onclick="openWindow('blog-post')">blog-post</button>
-
     <button class="task" id="task-achievements"
         onclick="openWindow('achievements')">achievements</button>
 
@@ -1023,7 +1032,7 @@ hr {
 </div>
 
 <script>
-const windows = ['about', 'projects', 'blog', 'blog-post', 'achievements', 'skills', 'contact', 'terminal'];
+const windows = ['about', 'projects', 'blog', 'achievements', 'skills', 'contact', 'terminal'];
 let highestZ = 10;
 
 function toggleMenu() {

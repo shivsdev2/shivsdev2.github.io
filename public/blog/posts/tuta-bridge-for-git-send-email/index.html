@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-US">
+<head><script src="/blog/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=blog/livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configure git send-email with Tuta Bridge | Shivank&#39;s Blog</title>
+  <link rel="stylesheet" href="/blog/css/blog.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/blog/">Shivank&#39;s Blog</a>
+    <a href="https://shivanksharma.me/">Main website</a>
+  </header>
+  <main>
+    
+  <article class="post">
+    <p><a href="/blog/">&larr; All posts</a></p>
+    <h1>Configure git send-email with Tuta Bridge</h1>
+    <div class="post-content"><p>I wanted to configure git to send plain-text mails, and git send-email
+requires server port and those stuff. Tuta mail dosent provide a SMTP
+server, SMTP sever port. So we can use Tuta Bridge
+[https://github.com/spartanz51/tutabridge] , unofficial bridge that
+can provide such interface, the server runs on your own machine.</p>
+<p>Seting TutaBridge up is very easy, atleast was easy for me. Iam on a
+Fedora Machine, so i downloaded the RPM file from this section
+<a href="https://github.com/spartanz51/tutabridge#download">https://github.com/spartanz51/tutabridge#download</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo dnf install TutaBridge-Linux.rpm
+</span></span></code></pre></div><p>The binary is saved with the name <em>tutabridge-gui</em> in /bin To start the
+service, run</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tutabridge-gui
+</span></span></code></pre></div><p>You will be asked to enter some login details, fill it correctly.</p>
+<p>After the login is complete, go to <em>Connect</em> section there. In the
+<em>AUTHENTICATION</em> area, you will see your password that git will require,
+dont share it with anyone.</p>
+<p>1025 is the <em>Outgoing</em> port, it will be required to send mails,
+127.0.0.1 will be the Server</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git config --global sendemail.smtpServer 127.0.0.1
+</span></span><span style="display:flex;"><span>git config --global sendemail.smtpServerPort <span style="color:#ae81ff">1025</span>
+</span></span><span style="display:flex;"><span>git config --global sendemail.smtpEncryption ssl
+</span></span><span style="display:flex;"><span>git config --global sendemail.smtpUser <span style="color:#e6db74">&#39;YOUR MAIL HERE&#39;</span>
+</span></span><span style="display:flex;"><span>git config --global sendemail.smtpPass <span style="color:#e6db74">&#39;REPLACE THIS&#39;</span>
+</span></span></code></pre></div><p>Replace the &lsquo;REPLACE THIS&rsquo; with the password that we got from the
+<em>AUTHENTICATION</em> area. Now, you will have to tell git to trust
+TutaBridge ssl keys, Do so by,</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git config --global sendemail.smtpSslCertPath <span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.config/tutabridge/cert.pem&#34;</span>
+</span></span></code></pre></div><p>Your git email-send should be configured by now, you can generate a
+patch with</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git format-patch -1 HEAD
+</span></span></code></pre></div><p>and send it to yourself to verify it works by</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git send-email --to<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;YOUR MAIL&#39;</span> 0001-*.patch
+</span></span></code></pre></div></div>
+  </article>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-US">
+<head><script src="/blog/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=blog/livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Switched from wpa_supplicant to iwd | Shivank&#39;s Blog</title>
+  <link rel="stylesheet" href="/blog/css/blog.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/blog/">Shivank&#39;s Blog</a>
+    <a href="https://shivanksharma.me/">Main website</a>
+  </header>
+  <main>
+    
+  <article class="post">
+    <p><a href="/blog/">&larr; All posts</a></p>
+    
+    <div class="post-content"><h1 id="how-i-switched-from-wpa_supplicant-to-iwd">How I Switched from <code>wpa_supplicant</code> to <code>iwd</code></h1>
+<h3 id="1-install-iwd">1. Install iwd</h3>
+<p>Install <code>iwd</code> using DNF:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo dnf install iwd
+</span></span></code></pre></div><h3 id="2-disable-wpa_supplicant">2. Disable wpa_supplicant</h3>
+<p>Since we will be using <code>iwd</code> instead, disable and stop <code>wpa_supplicant</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl disable --now wpa_supplicant
+</span></span></code></pre></div><h3 id="3-start-the-iwd-daemon">3. Start the iwd daemon</h3>
+<p>Start the <code>iwd</code> service:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl start iwd.service
+</span></span></code></pre></div><h3 id="4-configure-networkmanager-to-use-iwd">4. Configure NetworkManager to use iwd</h3>
+<p>Change the NetworkManager configuration to use <code>iwd</code> as its Wi-Fi backend.</p>
+<p>Open the configuration file:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nano /etc/NetworkManager/conf.d/iwd.conf
+</span></span></code></pre></div><p>Add the following lines:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[device]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">wifi.backend</span><span style="color:#f92672">=</span><span style="color:#e6db74">iwd</span>
+</span></span></code></pre></div><p>Save the file and exit.</p>
+<h3 id="5-restart-networkmanager-and-reboot">5. Restart NetworkManager and reboot</h3>
+<p>Apply the changes by restarting NetworkManager:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl restart NetworkManager
+</span></span></code></pre></div><p>Finally, reboot the system:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo reboot
+</span></span></code></pre></div><h3 id="6-recovering-saved-wi-fi-passwords">6. Recovering saved Wi-Fi passwords</h3>
+<p>The annoying part of this switch was having to manually enter the Wi-Fi passwords again.
+NetworkManager had the existing connection profiles, and I was able to retrieve the saved SSIDs and passwords by running:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo grep -H -E <span style="color:#e6db74">&#39;^(ssid|psk)=&#39;</span> /etc/NetworkManager/system-connections/*.nmconnection
+</span></span></code></pre></div><p>This displays the saved Wi-Fi network names (<code>ssid</code>) and passwords (<code>psk</code>).</p>
+<p>Be aware that this command displays Wi-Fi passwords in plain text! Be careful not to share its output or expose it in logs.</p>
+</div>
+  </article>
+
+  </main>
+</body>
+</html>

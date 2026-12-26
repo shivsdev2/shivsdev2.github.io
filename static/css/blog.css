@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  background: #151d2a;
+  color: #e5eaf1;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+  line-height: 1.7;
+}
+
+a {
+  color: #a8c5eb;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #526174;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+}
+
+.intro {
+  color: #bdc7d5;
+}
+
+.post-card {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #526174;
+  border-radius: 6px;
+  background: #202d40;
+}
+
+.post-card h2 {
+  margin-top: 0;
+}
+
+.post-content pre {
+  overflow-x: auto;
+  padding: 14px;
+  border-radius: 4px;
+  background: #11151b;
+}
+
+.post-content code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 16px;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+  }
+}

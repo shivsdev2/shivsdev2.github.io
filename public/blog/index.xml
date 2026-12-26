@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Shivank&#39;s Blog</title>
+		<link>http://localhost:1313/blog/</link>
+		<description>Recent content on Shivank&#39;s Blog</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<atom:link href="http://localhost:1313/blog/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Configure git send-email with Tuta Bridge</title>
+				<link>http://localhost:1313/blog/posts/tuta-bridge-for-git-send-email/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/posts/tuta-bridge-for-git-send-email/</guid>
+				<description>&lt;p&gt;I wanted to configure git to send plain-text mails, and git send-email&#xA;requires server port and those stuff. Tuta mail dosent provide a SMTP&#xA;server, SMTP sever port. So we can use Tuta Bridge&#xA;[https://github.com/spartanz51/tutabridge] , unofficial bridge that&#xA;can provide such interface, the server runs on your own machine.&lt;/p&gt;&#xA;&lt;p&gt;Seting TutaBridge up is very easy, atleast was easy for me. Iam on a&#xA;Fedora Machine, so i downloaded the RPM file from this section&#xA;&lt;a href=&#34;https://github.com/spartanz51/tutabridge#download&#34;&gt;https://github.com/spartanz51/tutabridge#download&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>How I Switched from wpa_supplicant to iwd</title>
+				<link>http://localhost:1313/blog/posts/how-i-switched-from-wpa-supplicant-to-iwd/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/posts/how-i-switched-from-wpa-supplicant-to-iwd/</guid>
+				<description>&lt;h1 id=&#34;how-i-switched-from-wpa_supplicant-to-iwd&#34;&gt;How I Switched from &lt;code&gt;wpa_supplicant&lt;/code&gt; to &lt;code&gt;iwd&lt;/code&gt;&lt;/h1&gt;&#xA;&lt;h3 id=&#34;1-install-iwd&#34;&gt;1. Install iwd&lt;/h3&gt;&#xA;&lt;p&gt;Install &lt;code&gt;iwd&lt;/code&gt; using DNF:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo dnf install iwd&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;2-disable-wpa_supplicant&#34;&gt;2. Disable wpa_supplicant&lt;/h3&gt;&#xA;&lt;p&gt;Since we will be using &lt;code&gt;iwd&lt;/code&gt; instead, disable and stop &lt;code&gt;wpa_supplicant&lt;/code&gt;:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo systemctl disable --now wpa_supplicant&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;3-start-the-iwd-daemon&#34;&gt;3. Start the iwd daemon&lt;/h3&gt;&#xA;&lt;p&gt;Start the &lt;code&gt;iwd&lt;/code&gt; service:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo systemctl start iwd.service&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;4-configure-networkmanager-to-use-iwd&#34;&gt;4. Configure NetworkManager to use iwd&lt;/h3&gt;&#xA;&lt;p&gt;Change the NetworkManager configuration to use &lt;code&gt;iwd&lt;/code&gt; as its Wi-Fi backend.&lt;/p&gt;&#xA;&lt;p&gt;Open the configuration file:&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

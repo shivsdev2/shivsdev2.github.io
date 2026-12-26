@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <article class="post">
+    <p><a href="{{ site.Home.RelPermalink }}">&larr; All posts</a></p>
+    {{ if ne .Params.showTitle false }}<h1>{{ .Title }}</h1>{{ end }}
+    <div class="post-content">{{ .Content }}</div>
+  </article>
+{{ end }}

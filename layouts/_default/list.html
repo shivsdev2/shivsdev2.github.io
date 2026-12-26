@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <section class="post-list" aria-label="Pages">
+    {{ range .Pages.ByTitle }}
+      <article class="post-card">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <div class="post-summary">{{ .Summary }}</div>
+      </article>
+    {{ end }}
+  </section>
+{{ end }}

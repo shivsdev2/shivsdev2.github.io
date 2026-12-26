@@ -1,0 +1,7 @@
+baseURL = "https://shivanksharma.me/blog/"
+defaultContentLanguage = "en"
+title = "Shivank's Blog"
+publishDir = "public/blog"
+
+[languages.en]
+locale = "en-US"
